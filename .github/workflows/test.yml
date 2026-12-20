@@ -1,15 +1,9 @@
-# The notes' own tests, on every push and pull request (Matt, 2026-12-12: "I'd like to have CI process run tests on
-# every repo"). pubspec.yaml reads two packages from the folders beside this one (../glacier, ../uplink_icons), as the
-# app keeps them, so both are checked out there from their own repositories' main. The Flutter is the app's.
-# On a Mac, which the tests are written on: on Linux the page's measured rows come out a point or two away.
-# Five files compare pictures (test/**/shots) drawn on the Mac the notes are written on, and a runner's Mac draws them
-# 0.05% to 0.2% of their points differently (2026-12-12), so those five are left out here and run on that Mac alone:
-# code_shots_test, maths_shots_test, numbers_test, and the marks' reference_test and effects_test.
-# The actions are named by commit, so a tag moved later cannot change what runs here; the comment says which tag.
-name: test
+# Run every editor fixture, including the Mac reference images.
+name: Notes
 on:
   push:
   pull_request:
+  workflow_dispatch:
 permissions:
   contents: read
 concurrency:
@@ -28,11 +22,13 @@ jobs:
         with:
           persist-credentials: false
           repository: UplinkMessenger/glacier-flutter
+          ref: 263e815256b38c7564a5fa2ec03eacae784b6ba2
           path: glacier
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
           repository: UplinkMessenger/uplink-icons
+          ref: 6441abf15e89e004da57ade313c4cbac0c1c2097
           path: uplink_icons
       - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2
         with:
@@ -40,12 +36,12 @@ jobs:
           channel: stable
       - run: flutter pub get
         working-directory: uplink_notes
-      - name: Every test but the five that compare pictures
+      - run: flutter test --no-pub --coverage
         working-directory: uplink_notes
-        run: |
-          flutter test $(find test -name '*_test.dart' \
-            ! -path test/editor/code/code_shots_test.dart \
-            ! -path test/editor/maths/maths_shots_test.dart \
-            ! -path test/editor/maths/numbers_test.dart \
-            ! -path test/editor/marks/reference_test.dart \
-            ! -path test/editor/marks/effects_test.dart | sort)
+      - name: Save Flutter line coverage
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: flutter-coverage
+          path: uplink_notes/coverage/lcov.info
+          if-no-files-found: error
+          retention-days: 14
