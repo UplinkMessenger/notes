@@ -27,7 +27,7 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
-          repository: UplinkMessenger/uplink-icons
+          repository: UplinkMessenger/icons
           ref: 6441abf15e89e004da57ade313c4cbac0c1c2097
           path: uplink_icons
       - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2
