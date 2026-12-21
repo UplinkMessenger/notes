@@ -1,4 +1,4 @@
-[![Uplink Notes · View the latest CI results](https://raw.githubusercontent.com/UplinkMessenger/Uplink/project-status/notes.svg)](https://uplinkmessenger.com/tests/?repo=uplink-notes)
+[![Uplink Notes · View the latest CI results](https://raw.githubusercontent.com/UplinkMessenger/Uplink/project-status/notes.svg)](https://uplinkmessenger.com/tests/?repo=notes)
 
 Edit Markdown in Flutter and merge changes to the same note across devices.
 
