@@ -17,31 +17,16 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
-          path: uplink_notes
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
-        with:
-          persist-credentials: false
-          repository: UplinkMessenger/glacier-flutter
-          ref: 263e815256b38c7564a5fa2ec03eacae784b6ba2
-          path: glacier
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
-        with:
-          persist-credentials: false
-          repository: UplinkMessenger/icons
-          ref: 6441abf15e89e004da57ade313c4cbac0c1c2097
-          path: uplink_icons
       - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2
         with:
           flutter-version: 3.47.6
           channel: stable
       - run: flutter pub get
-        working-directory: uplink_notes
       - run: flutter test --no-pub --coverage
-        working-directory: uplink_notes
       - name: Save Flutter line coverage
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: flutter-coverage
-          path: uplink_notes/coverage/lcov.info
+          path: coverage/lcov.info
           if-no-files-found: error
           retention-days: 14

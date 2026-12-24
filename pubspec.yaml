@@ -1,7 +1,7 @@
 name: uplink_notes
 description: "Uplink's notes: Ghost.md's markdown editor (github.com/InfamousVague/glyph, lib/editor), the note's own page, and the merge that keeps one note the same on every device."
 publish_to: 'none'
-version: 0.1.0
+version: 0.1.1
 
 environment:
   sdk: ^3.11.0
@@ -9,12 +9,16 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-  # Uplink's own copy of the Glacier UI kit (github.com/Satellite-im/glacier-flutter), the app's submodule beside this one.
+  # Standalone builds use the same pinned kit as the editor tests.
   glacier:
-    path: ../glacier
+    git:
+      url: https://github.com/UplinkMessenger/glacier-flutter.git
+      ref: 263e815256b38c7564a5fa2ec03eacae784b6ba2
   # The app's icons (github.com/UplinkMessenger/icons), which draw the editor's under Lucide's names.
   uplink_icons:
-    path: ../uplink_icons
+    git:
+      url: https://github.com/UplinkMessenger/icons.git
+      ref: 6441abf15e89e004da57ade313c4cbac0c1c2097
   # gzip in a browser too (lib/src/editor/code/stream/js_mode.dart), where dart:io's is not.
   archive: ^4.7.1
   # A merge's name, the same on every device that makes it (lib/src/sync/note_history.dart).
@@ -23,10 +27,12 @@ dependencies:
   flutter_math_fork:
     path: third_party/flutter_math_fork
 
-# uplink_icons names Glacier by its repository; the app's own submodule is the one used.
+# Keep icons on this Glacier revision. App roots override both with their own kit.
 dependency_overrides:
   glacier:
-    path: ../glacier
+    git:
+      url: https://github.com/UplinkMessenger/glacier-flutter.git
+      ref: 263e815256b38c7564a5fa2ec03eacae784b6ba2
 
 dev_dependencies:
   flutter_test:
