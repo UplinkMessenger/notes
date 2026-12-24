@@ -534,7 +534,7 @@ class RenderGlyphTable extends RenderBox with ContainerRenderObjectMixin<RenderB
 }
 
 /// `button.cm-tableGrow`: one of the two quiet buttons under a drawn table.
-class TableGrowButton extends StatefulWidget {
+class TableGrowButton extends StatelessWidget {
   const TableGrowButton({
     super.key,
     required this.label,
@@ -561,47 +561,30 @@ class TableGrowButton extends StatefulWidget {
   final VoidCallback onPressed;
 
   @override
-  State<TableGrowButton> createState() => _TableGrowButtonState();
-}
-
-class _TableGrowButtonState extends State<TableGrowButton> {
-  bool _pressed = false;
-
-  void _press(bool pressed) {
-    if (mounted && pressed != _pressed) setState(() => _pressed = pressed);
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final w = widget;
-    return Semantics(
-      button: true,
-      label: w.label,
-      onTap: w.onPressed,
+  Widget build(BuildContext context) => Semantics(
+    button: true,
+    label: label,
+    onTap: onPressed,
+    excludeSemantics: true,
+    // Take the press from the surrounding table without stealing editor focus.
+    // Glacier owns the hover surface on hosts with shared hover feedback.
+    child: GlacierPressable(
+      onPressed: onPressed,
+      canRequestFocus: false,
+      haptic: null,
       excludeSemantics: true,
-      child: MouseRegion(
-        cursor: SystemMouseCursors.click,
-        // The button keeps its press from the wrap, or it would open the pipes.
-        child: GestureDetector(
-          behavior: HitTestBehavior.opaque,
-          onTapDown: (_) => _press(true),
-          onTapUp: (_) => _press(false),
-          onTapCancel: () => _press(false),
-          onTap: w.onPressed,
-          child: DecoratedBox(
-            decoration: ShapeDecoration(
-              color: _pressed ? w.pressedGround : null,
-              shape: StadiumBorder(side: BorderSide(color: w.ruleColor, width: w.rule)),
-            ),
-            child: Padding(
-              padding: EdgeInsets.symmetric(horizontal: w.rule + w.padX, vertical: w.rule + w.padY),
-              child: TableWords(text: w.label, face: _pressed ? w.pressedFace : w.face),
-            ),
-          ),
+      builder: (_, state) => DecoratedBox(
+        decoration: ShapeDecoration(
+          color: state.pressed ? pressedGround : null,
+          shape: StadiumBorder(side: BorderSide(color: ruleColor, width: rule)),
+        ),
+        child: Padding(
+          padding: EdgeInsets.symmetric(horizontal: rule + padX, vertical: rule + padY),
+          child: TableWords(text: label, face: state.pressed ? pressedFace : face),
         ),
       ),
-    );
-  }
+    ),
+  );
 }
 
 /// A few words on one line, set as the page sets them: as wide as the words (up to the sixty-fourth) and as tall

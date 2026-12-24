@@ -6,9 +6,11 @@ Edit Markdown in Flutter and merge changes to the same note across devices.
 
 **[Notes guide](https://uplinkmessenger.com/docs/notes/)  ·  [Dart API](lib/uplink_notes.dart)  ·  [Upstream code](UPSTREAM.md)**
 
-From this checkout, put [Glacier](https://github.com/UplinkMessenger/glacier-flutter) in `../glacier` and [Icons](https://github.com/UplinkMessenger/icons) in `../uplink_icons`, then run
+Flutter resolves the pinned [Glacier](https://github.com/UplinkMessenger/glacier-flutter) and [Icons](https://github.com/UplinkMessenger/icons) repositories when you run the tests. The math renderer and its fonts are included under `third_party`.
 
 ```sh
 flutter pub get
-flutter test
+flutter test --no-pub
 ```
+
+Uplink pins a reviewed commit of this repository. Its application manifests override Glacier and Icons together so the editor uses the host's controls. Run the full macOS suite here and check the editor inside Uplink before advancing that pin.
